@@ -1,0 +1,389 @@
+info:
+  name: Login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{host}}/Auth"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"email\": \"ahmedsayed732004@gmail.com\",\r
+
+      \  \"password\": \"P@ssword123\"\r
+
+      \r
+
+      }"
+  auth: inherit
+
+runtime:
+  variables:
+    - name: host
+      value: https://career-path.runasp.net
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: OK
+    request:
+      url: "{{host}}/Auth"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"ahmedsayed732004@gmail.com\",\r
+
+          \  \"password\": \"P@ssword123\"\r
+
+          \r
+
+          }"
+    response:
+      statusText: "200"
+      headers:
+        - name: Cache-Control
+          value: no-cache,no-store
+        - name: Pragma
+          value: no-cache
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Expires
+          value: Thu, 01 Jan 1970 00:00:00 GMT
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: Set-Cookie
+          value: .AspNetCore.Identity.Application=CfDJ8A_4g5HOTl1ErB1XvCQId31vbEEGl2ERLGIB3X9_yDDl-O6IUl8xzlsu6872aHPxx9JXmFvKN7bzHmibHGprxpUguFipxuHjyBLhpvbYzkbJwQCFrl-cBwKikSsNeFP6G9RVlfhyl_gN6DkFmsuCpIIiRp-aIEhjk4ec0vM07lnugWESdo5pgv08zh9a2AwLppaAwqfdLJiaHuB-ptilS4MyfshJx0uUi7Jk9_wFFffqVKlm8XOHXHniWKlAgE3vwPI062oTemmcBnabMQ1_7V3a57cvKO45UqFNsZ6eaI6qKKYppHBiAc5z5reedltNxz_IDZ4UjEoclTN5qNpznLA0uA3tjhwyu_7d049SotKM05QS7Q9QHqpeYtpyaqumFPM09W1INUSw3QhOH8GwbkoVazF8GG7EQKzZ8lJEWY97hxJ4BPmDojmiT_3K8pUFY_XaSq-kplY0X_K2ADCFNscOVdV-91CUcWRLoVBi8_rRbfyoCsR-j4BhCDvGE6JKpvdvJGg1ubtO0EQiFInCwyLVKEXf0ZyVLRGPfXLTo2V0OkcKe5Ixwh4eaWMtOFEaLaZMz8FBlWw8wCy53XZdiIhGw5rWZ2opkK21UXroZhNP037miz8o_B_O7Dz2ucYpCv5hsRybXJPMwawKzaXCQAMCZ4VEySqdxK2bCmXfPOr9NUr27mzZCNStVvDEjT5tNvH1zztQxe2MDKDxkN3lIfzEEm5sheA7kgNihKLmMuHRa8rpuiV_oENbhPSl-Ku93s4AL125W7uWBf-xNGzARFuZM3ryaReuXpSJF6iQS2Ifsk4MoB79yVSEwM9ARa-QHIsTLfsadZv4yG6tRa9Kw918NjN7g86B9jMriga2enLZ; path=/; samesite=lax; httponly
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Fri, 05 Dec 2025 23:47:50 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "id": "019af029-3273-7b5e-9dc1-eb81d447ee51",
+              "email": "ahmedsayed732004@gmail.com",
+              "firstName": "ahmed",
+              "lastName": "sayed",
+              "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTlhZjAyOS0zMjczLTdiNWUtOWRjMS1lYjgxZDQ0N2VlNTEiLCJlbWFpbCI6ImFobWVkc2F5ZWQ3MzIwMDRAZ21haWwuY29tIiwiZ2l2ZW5fbmFtZSI6ImFobWVkIiwiZmFtaWx5X25hbWUiOiJzYXllZCIsImp0aSI6IjAxOWFmMGVhLTMyZTctNzBiMi1hYjdmLWFjMTQ1YzA4YmNjZSIsInJvbGVzIjpbIk1lbWJlciJdLCJwZXJtaXNzaW9ucyI6W10sImV4cCI6MTc2NDk4MDI3MSwiaXNzIjoiU3VydmV5QmFza2V0QXBwIiwiYXVkIjoiU3VydmV5QmFza2V0QXBwIHVzZXJzIn0.BKq33zi5Urz0Uw9_ic4D9Q1l6-gxGM_asOvygyZUNws",
+              "expiresIn": 1800,
+              "refreshToken": "IvyrtJcavfBolcS9h8dp1OAioJb4tE9QVNMzKhBkVwlaLWDE1/yNPtHNncDUiSTC31qFHyK+G8FouSICjb41/A==",
+              "refreshTokenExpiration": "2025-12-19T23:47:51.684229Z"
+          }
+  - name: Login
+    request:
+      url: "{{host}}/Auth"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"ahmedsayed732004@gmail.com\",\r
+
+          \  \"password\": \"P@ssword\"\r
+
+          \r
+
+          }"
+    response:
+      statusText: "401"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Fri, 05 Dec 2025 23:53:44 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+              "title": "Unauthorized",
+              "status": 401,
+              "errors": [
+                  "User.InvalidCredentials",
+                  "Invalid email/password"
+              ]
+          }
+  - name: invalid email
+    request:
+      url: "{{host}}/Auth"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"ahmedsayed732004gmail.com\",\r
+
+          \  \"password\": \"P@ssword123\"\r
+
+          \r
+
+          }"
+    response:
+      statusText: "400"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Fri, 05 Dec 2025 23:55:48 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+              "title": "One or more validation errors occurred.",
+              "status": 400,
+              "errors": {
+                  "Email": [
+                      "'Email' is not a valid email address."
+                  ]
+              },
+              "traceId": "00-47e59c4ddf36064533efdb8be7d4a11f-dc5166c832d3c5d5-00"
+          }
+  - name: email not confirmed
+    request:
+      url: "{{host}}/Auth"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"ahmedsayed732004@gmail.com\",\r
+
+          \  \"password\": \"P@d123\"\r
+
+          \r
+
+          }"
+    response:
+      statusText: "401"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:30:54 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+              "title": "Unauthorized",
+              "status": 401,
+              "errors": [
+                  "User.EmailNotConfirmed",
+                  "Email is not confirmed"
+              ]
+          }
+
+docs: |-
+  # Authentication Endpoint
+
+  ## Overview
+
+  This endpoint authenticates a user and generates a JWT access token along with a refresh token. Use this endpoint to log in users and obtain credentials for accessing protected API resources.
+
+  The authentication flow uses email and password credentials. Upon successful authentication, the API returns:
+
+  - **JWT access token** for immediate use
+      
+  - **Refresh token** for obtaining new access tokens after expiration
+      
+
+  ---
+
+  ## Request Details
+
+  **Method:** `POST`  
+  **Endpoint:** `{{host}}/api/Auth/login`  
+  **Content-Type:** `application/json`
+
+  ### Request Body Parameters
+
+  | Field | Type | Required | Description |
+  | --- | --- | --- | --- |
+  | `email` | string | Yes | User's email address (valid format) |
+  | `password` | string | Yes | User's password |
+
+  ### Example Request Body
+
+  ```
+  {
+    "email": "ahmedsayed732004@gmail.com",
+    "password": "P@ssword123"
+  }
+
+   ```
+
+  ---
+
+  ## Response Examples
+
+  ### 200 OK — Successful Authentication
+
+  Returns user info with JWT and refresh token.
+
+  ```
+  {
+    "id": "019af029-3273-7b5e-9dc1-eb81d447ee51",
+    "email": "ahmedsayed732004@gmail.com",
+    "firstName": "ahmed",
+    "lastName": "sayed",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "expiresIn": 1800,
+    "refreshToken": "IvyrtJcavfBolcS9h8dp1OAioJb4tE9QVNMzKhBkVwlaLWDE1/yNPtHNncDUiSTC31qFHyK+G8FouSICjb41/A==",
+    "refreshTokenExpiration": "2025-12-19T23:47:51.684229Z"
+  }
+
+   ```
+
+  **Response Fields:**
+
+  | Field | Type | Description |
+  | --- | --- | --- |
+  | `id` | string | Unique user identifier (UUID) |
+  | `email` | string | User's email |
+  | `firstName` | string | User's first name |
+  | `lastName` | string | User's last name |
+  | `token` | string | JWT access token |
+  | `expiresIn` | integer | Access token expiration in seconds (1800 = 30 min) |
+  | `refreshToken` | string | Refresh token for new access tokens |
+  | `refreshTokenExpiration` | string | ISO 8601 timestamp for refresh token expiry |
+
+  ---
+
+  ### 400 Bad Request — Invalid Email Format
+
+  ```
+  {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "One or more validation errors occurred.",
+    "status": 400,
+    "errors": {
+      "Email": [
+        "'Email' is not a valid email address."
+      ]
+    },
+    "traceId": "00-47e59c4ddf36064533efdb8be7d4a11f-dc5166c832d3c5d5-00"
+  }
+
+   ```
+
+  ### 401 Unauthorized — Invalid Credentials
+
+  ```
+  {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+    "title": "Unauthorized",
+    "status": 401,
+    "errors": [
+      "User.InvalidCredentials",
+      "Invalid email/password"
+    ]
+  }
+
+   ```
+
+  **Common causes:** wrong password, unregistered email, disabled account, email not verified.
+
+  ---
+
+  ## Token Usage
+
+  ### Access Token (JWT)
+
+  Include in the `Authorization` header for protected endpoints:
+
+  ```
+  Authorization: Bearer {token}
+
+   ```
+
+  - Expires in **30 minutes**
+      
+  - Contains user claims (ID, email, name, roles, permissions)
+      
+  - Store securely (avoid localStorage for sensitive apps)
+      
+
+  ### Refresh Token
+
+  Used to get a new access token without re-login:
+
+  - Check `refreshTokenExpiration` for expiry
+      
+  - Send to refresh endpoint before JWT expires
+      
+  - Store securely; may be one-time use
+      
+
+  ---
+
+  ## Authentication Flow
+
+  1. User logs in with email/password
+      
+  2. API returns JWT + refresh token
+      
+  3. Use JWT to access protected endpoints
+      
+  4. Refresh JWT before expiration using refresh token
+      
+  5. After refresh token expires, re-login is required
+      
+
+  ---
+
+  ## Security Best Practices
+
+  - Always use HTTPS
+      
+  - Never expose tokens in client-side code or logs
+      
+  - Implement token refresh before expiration
+      
+  - Clear tokens on logout
+      
+  - Handle 401 responses and redirect to login
+      
+  - Consider rate-limiting failed login attempts
+      
+
+  ---
+
+  ## Error Handling
+
+  - **400:** Validate email format on client-side
+      
+  - **401:** Show error message and allow retry
+      
+  - **Network errors:** Use retry logic with exponential backoff
+      
+  - **Token expiration:** Automatically refresh or prompt re-login

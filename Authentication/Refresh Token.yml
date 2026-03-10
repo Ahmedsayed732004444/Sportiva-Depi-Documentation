@@ -1,0 +1,274 @@
+info:
+  name: Refresh Token
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{host}}/Auth/refresh"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTkxYRiNi1jNGZjLTc1MmUtOWQ5NS00MGIzMGZhN2E5YjYiLCJlbWFpbCI6InNheWVkNzMyMDA0NDQ0QGdtYWlsLmNvbSIsImdpdmVuX25hbWUiOiJDYXJlZXIgUGF0aCIsImZhbWlseV9uYW1lIjoiQWRtaW4iLCJqdGkiOiIwMTlhZjExYi1kZDc1LTdhYzEtOTkxNy1hY2UxOGM4ZDQzNTEiLCJyb2xlcyI6WyJBZG1pbiJdLCJwZXJtaXNzaW9ucyI6W10sImV4cCI6MTc2NDk4MzUyNiwiaXNzIjoiU3VydmV5QmFza2V0QXBwIiwiYXVkIjoiU3VydmV5QmFza2V0QXBwIHVzZXJzIn0.E7yIfptHRCQ1XHSus7EqCsSYygDFDQJLqDXrhJEtiVE\",\r
+
+      \  \"refreshToken\": \"WCK1axWnNIYY/cocpYwA3X7I5Uia1vVLP6ig76pshrhs6l5HWxOiDbFGlIzZAfIa0puJjMImPZqrvCUkua4PEA==\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: OK
+    request:
+      url: "{{host}}/Auth/refresh"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTkxYTRiNi1jNGZjLTc1MmUtOWQ5NS00MGIzMGZhN2E5YjYiLCJlbWFpbCI6InNheWVkNzMyMDA0NDQ0QGdtYWlsLmNvbSIsImdpdmVuX25hbWUiOiJDYXJlZXIgUGF0aCIsImZhbWlseV9uYW1lIjoiQWRtaW4iLCJqdGkiOiIwMTlhZjExYi1kZDc1LTdhYzEtOTkxNy1hY2UxOGM4ZDQzNTEiLCJyb2xlcyI6WyJBZG1pbiJdLCJwZXJtaXNzaW9ucyI6W10sImV4cCI6MTc2NDk4MzUyNiwiaXNzIjoiU3VydmV5QmFza2V0QXBwIiwiYXVkIjoiU3VydmV5QmFza2V0QXBwIHVzZXJzIn0.E7yIfptHRCQ1XHSus7EqCsSYygDFDQJLqDXrhJEtiVE\",\r
+
+          \  \"refreshToken\": \"WCK1axWnNIYY/cocpYwA3X7I5Uia1vVLP6ig76pshrhs6l5HWxOiDbFGlIzZAfIa0puJjMImPZqrvCUkua4PEA==\"\r
+
+          }"
+    response:
+      statusText: "200"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:43:07 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "id": "0191a4b6-c4fc-752e-9d95-40b30fa7a9b6",
+              "email": "sayed732004444@gmail.com",
+              "firstName": "Career Path",
+              "lastName": "Admin",
+              "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTkxYTRiNi1jNGZjLTc1MmUtOWQ5NS00MGIzMGZhN2E5YjYiLCJlbWFpbCI6InNheWVkNzMyMDA0NDQ0QGdtYWlsLmNvbSIsImdpdmVuX25hbWUiOiJDYXJlZXIgUGF0aCIsImZhbWlseV9uYW1lIjoiQWRtaW4iLCJqdGkiOiIwMTlhZjExYy1jZDFkLTdkOGItYjQ2Zi03MmJlNjJhZWIxNWYiLCJyb2xlcyI6WyJBZG1pbiJdLCJwZXJtaXNzaW9ucyI6W10sImV4cCI6MTc2NDk4MzU4NywiaXNzIjoiU3VydmV5QmFza2V0QXBwIiwiYXVkIjoiU3VydmV5QmFza2V0QXBwIHVzZXJzIn0._-f_kIfRDwR1I6Qu--5lZla7pASCdyM7-EKMjZHHPh4",
+              "expiresIn": 1800,
+              "refreshToken": "XszVckhofSyAPqm3Ro5qG1ZYzNYS5wH50zkMYPOzjUcqeqR04X+7eZQafFC477i1chPzhJNKRsOAZmK7MrfTog==",
+              "refreshTokenExpiration": "2025-12-20T00:43:07.9337016Z"
+          }
+  - name: Invalid refresh token
+    request:
+      url: "{{host}}/Auth/refresh"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTkxYTRiNi1jNGZjLTc1MmUtOWQ5NS00MGIzMGZhN2E5YjYiLCJlbWFpbCI6InNheWVkNzMyMDA0NDQ0QGdtYWlsLmNvbSIsImdpdmVuX25hbWUiOiJDYXJlZXIgUGF0aCIsImZhbWlseV9uYW1lIjoiQWRtaW4iLCJqdGkiOiIwMTlhZjExYi1kZDc1LTdhYzEtOTkxNy1hY2UxOGM4ZDQzNTEiLCJyb2xlcyI6WyJBZG1pbiJdLCJwZXJtaXNzaW9ucyI6W10sImV4cCI6MTc2NDk4MzUyNiwiaXNzIjoiU3VydmV5QmFza2V0QXBwIiwiYXVkIjoiU3VydmV5QmFza2V0QXBwIHVzZXJzIn0.E7yIfptHRCQ1XHSus7EqCsSYygDFDQJLqDXrhJEtiVE\",\r
+
+          \  \"refreshToken\": \"WCK1axWnNIYY/cocpYwA3X7I5Uia1vVLP6ig76pshrhs6l5HWxOiDbFGlIzZAfIa0puJjMImPZqrvCUkua4PEA==\"\r
+
+          }"
+    response:
+      statusText: "401"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:43:38 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+              "title": "Unauthorized",
+              "status": 401,
+              "errors": [
+                  "User.InvalidRefreshToken",
+                  "Invalid refresh token"
+              ]
+          }
+  - name: Invalid Jwt token
+    request:
+      url: "{{host}}/Auth/refresh"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTkxYRiNi1jNGZjLTc1MmUtOWQ5NS00MGIzMGZhN2E5YjYiLCJlbWFpbCI6InNheWVkNzMyMDA0NDQ0QGdtYWlsLmNvbSIsImdpdmVuX25hbWUiOiJDYXJlZXIgUGF0aCIsImZhbWlseV9uYW1lIjoiQWRtaW4iLCJqdGkiOiIwMTlhZjExYi1kZDc1LTdhYzEtOTkxNy1hY2UxOGM4ZDQzNTEiLCJyb2xlcyI6WyJBZG1pbiJdLCJwZXJtaXNzaW9ucyI6W10sImV4cCI6MTc2NDk4MzUyNiwiaXNzIjoiU3VydmV5QmFza2V0QXBwIiwiYXVkIjoiU3VydmV5QmFza2V0QXBwIHVzZXJzIn0.E7yIfptHRCQ1XHSus7EqCsSYygDFDQJLqDXrhJEtiVE\",\r
+
+          \  \"refreshToken\": \"WCK1axWnNIYY/cocpYwA3X7I5Uia1vVLP6ig76pshrhs6l5HWxOiDbFGlIzZAfIa0puJjMImPZqrvCUkua4PEA==\"\r
+
+          }"
+    response:
+      statusText: "401"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:44:38 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+              "title": "Unauthorized",
+              "status": 401,
+              "errors": [
+                  "User.InvalidJwtToken",
+                  "Invalid Jwt token"
+              ]
+          }
+
+docs: |-
+  # Refresh Token
+
+  ## Overview
+
+  This endpoint allows you to refresh an expired or soon-to-expire JWT access token using a valid refresh token. This ensures continuous authentication without forcing the user to log in again.
+
+  ---
+
+  ## Endpoint
+
+  ```
+  POST {{host}}/Auth/refresh-token
+
+   ```
+
+  **Content-Type:** `application/json`
+
+  ---
+
+  ## Request Body Parameters
+
+  | Field | Type | Required | Description |
+  | --- | --- | --- | --- |
+  | `token` | string | Yes | Expired or soon-to-expire JWT access token |
+  | `refreshToken` | string | Yes | Valid refresh token issued during login or last refresh |
+
+  ### Example Request Body
+
+  ```
+  {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ...",
+    "refreshToken": "WCK1axWnNIYY/cocpYwA3X7I5Uia1vVLP6ig76ps..."
+  }
+
+   ```
+
+  ---
+
+  ## Success Response (200 OK)
+
+  Returns a new JWT access token and refresh token.
+
+  ### Example Response
+
+  ```
+  {
+    "id": "0191a4b6-c4fc-752e-9d95-40b30fa7a9b6",
+    "email": "sayed732004444@gmail.com",
+    "firstName": "Career Path",
+    "lastName": "Admin",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ...",
+    "expiresIn": 1800,
+    "refreshToken": "xpmU5wx6iWLPffYP4gLggC8RRqgNmEe+uhRevWmXzNXaPSaBzRipZhWS3uHGWkKtaXVSN7xaojULZa/UnbZmNw==",
+    "refreshTokenExpiration": "2025-12-19T19:37:29.3706325Z"
+  }
+
+   ```
+
+  ### Response Fields
+
+  | Field | Type | Description |
+  | --- | --- | --- |
+  | `id` | string | User's unique identifier |
+  | `email` | string | User's email address |
+  | `firstName` | string | User's first name |
+  | `lastName` | string | User's last name |
+  | `token` | string | New JWT access token (valid for 30 minutes / 1800 seconds) |
+  | `expiresIn` | integer | Access token expiration time in seconds |
+  | `refreshToken` | string | New refresh token for future refreshes |
+  | `refreshTokenExpiration` | string | ISO 8601 timestamp of refresh token expiration |
+
+  ---
+
+  ## Error Responses
+
+  ### 401 Unauthorized – Invalid Refresh Token
+
+  ```
+  {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+    "title": "Unauthorized",
+    "status": 401,
+    "errors": [
+      "User.InvalidRefreshToken",
+      "Invalid refresh token"
+    ]
+  }
+
+   ```
+
+  ### 401 Unauthorized – Invalid JWT Token
+
+  ```
+  {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+    "title": "Unauthorized",
+    "status": 401,
+    "errors": [
+      "User.InvalidJwtToken",
+      "Invalid Jwt token"
+    ]
+  }
+
+   ```
+
+  ---
+
+  ## Security Considerations
+
+  - **Store Securely:** Refresh tokens should be stored securely (httpOnly cookies, secure storage). Never expose in client-side code or logs.
+      
+  - **Token Rotation:** Each refresh returns a new refresh token. Always use the latest token and invalidate the old one.
+      
+  - **Expiration:** Refresh tokens expire eventually. Re-authentication is required after expiration.
+      
+  - **HTTPS Only:** Use HTTPS to prevent interception.
+      
+  - **Single Use:** Some implementations invalidate a refresh token after use. Verify with your API.
+      
+
+  ---
+
+  ## Notes
+
+  1. Monitor `expiresIn` from login or previous refresh response to know when to refresh the token.
+      
+  2. Refresh the token before the access token expires (e.g., 5 minutes before).
+      
+  3. If refresh fails with 401, redirect user to login.
+      
+  4. Store the new refresh token immediately after a successful refresh.

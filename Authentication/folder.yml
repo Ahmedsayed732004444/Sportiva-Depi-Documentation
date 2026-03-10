@@ -1,0 +1,25 @@
+info:
+  name: Authentication
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # Authentication API Endpoints
+
+    | Method | Route | Description |
+    | --- | --- | --- |
+    | POST | `/auth/register` | Register a new user |
+    | POST | `/auth/confirm-email` | Confirm user email with token |
+    | POST | `/auth/resend-confirmation-email` | Resend email confirmation token |
+    | POST | `/auth/login` | Login user and receive JWT + refresh token |
+    | POST | `/auth/refresh` | Refresh JWT using a valid refresh token |
+    | POST | `/auth/revoke-refresh-token` | Revoke a refresh token |
+    | POST | `/auth/forget-password` | Send password reset token to email |
+    | POST | `/auth/reset-password` | Reset password using token |
+
+    ---
+  type: text/markdown

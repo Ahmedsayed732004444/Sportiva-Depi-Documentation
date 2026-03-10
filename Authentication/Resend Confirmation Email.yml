@@ -1,0 +1,220 @@
+info:
+  name: Resend Confirmation Email
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{host}}/Auth/resend-confirmation-email"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"email\": \"sayed732004444@gmail.com\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: OK
+    request:
+      url: "{{host}}/Auth/resend-confirmation-email"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"sayed73200444@gmail.com\"\r
+
+          }"
+    response:
+      statusText: "200"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 01:23:54 GMT
+      body:
+        type: text
+        data: ""
+  - name: Invalid email
+    request:
+      url: "{{host}}/Auth/resend-confirmation-email"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"sayed73200444gmail.com\"\r
+
+          }"
+    response:
+      statusText: "400"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 01:24:20 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+              "title": "One or more validation errors occurred.",
+              "status": 400,
+              "errors": {
+                  "Email": [
+                      "'Email' is not a valid email address."
+                  ]
+              },
+              "traceId": "00-61331e6f51ed57569a0d01e4d5438fae-fea7a24701dea192-00"
+          }
+  - name: Duplicated Confirmation
+    request:
+      url: "{{host}}/Auth/resend-confirmation-email"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"sayed732004444@gmail.com\"\r
+
+          }"
+    response:
+      statusText: "400"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 01:24:56 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+              "title": "Bad Request",
+              "status": 400,
+              "errors": [
+                  "User.DuplicatedConfirmation",
+                  "Email already confirmed"
+              ]
+          }
+
+docs: |-
+  ## Resend Confirmation Email
+
+  ### Overview
+
+  This endpoint resends the email confirmation code to a user who has registered but has not yet confirmed their account. For security reasons, the response is the same whether or not the email exists in the system.
+
+  ---
+
+  ### Endpoint
+
+  **Method:** `POST`  
+  **URL:** `{{host}}/Auth/resend-confirmation-email`  
+  **Content-Type:** `application/json`
+
+  ---
+
+  ### Request Body Parameters
+
+  | Field | Type | Required | Description |
+  | --- | --- | --- | --- |
+  | `email` | string | Yes | Email address of the user. |
+
+  #### Example Request Body
+
+  ```
+  {
+    "email": "user@example.com"
+  }
+
+   ```
+
+  ---
+
+  ### Success Response (200 OK)
+
+  Confirmation email resent successfully. For security reasons, this response is also returned if the email does not exist in the system.
+
+  **Response Body:** _(empty)_
+
+  ---
+
+  ### Error Responses
+
+  **400 Bad Request – Email Already Confirmed**
+
+  ```
+  {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Bad Request",
+    "status": 400,
+    "errors": [
+      "User.DuplicatedConfirmation",
+      "Email already confirmed"
+    ]
+  }
+
+   ```
+
+  **400 Bad Request – Invalid Email Format**
+
+  ```
+  {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "One or more validation errors occurred.",
+    "status": 400,
+    "errors": {
+      "Email": [
+        "'Email' is not a valid email address."
+      ]
+    },
+    "traceId": "00-61331e6f51ed57569a0d01e4d5438fae-fea7a24701dea192-00"
+  }
+
+   ```
+
+  ---
+
+  ### Security Considerations
+
+  - Response is identical whether the email exists or not to prevent enumeration attacks.
+      
+  - Always send codes over secure channels (HTTPS).
+      
+  - Avoid exposing confirmation codes in logs or client-side code.
+      
+
+  ---
+
+  ### Notes
+
+  - Only unconfirmed users can receive a new confirmation email.
+      
+  - The confirmation code sent is single-use.
+      
+  - Resending does not affect previously sent codes; only the latest code is valid.

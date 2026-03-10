@@ -1,0 +1,4 @@
+name: hosting
+variables:
+  - secret: true
+    name: host

@@ -1,0 +1,214 @@
+info:
+  name: Revoke Refresh Token
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{host}}/Auth/revoke-refresh-token"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTkxYTRiNi1jNGZjLTc1MmUtOWQ5NS00MGIzMGZhN2E5YjYiLCJlbWFpbCI6InNheWVkNzMyMDA0NDQ0QGdtYWlsLmNvbSIsImdpdmVuX25hbWUiOiJDYXJlZXIgUGF0IsImZhbWlseV9uYW1lIjoiQWRtaW4iLCJqdGkiOiIwMTlhZjEyNi1iYzBmLTdjZTgtYWVkOC1jYjVhYmZkZThjNjQiLCJyb2xlcyI6WyJBZG1pbiJdLCJwZXJtaXNzaW9ucyI6W10sImV4cCI6MTc2NDk4NDIzOCwiaXNzIjoiU3VydmV5QmFza2V0QXBwIiwiYXVkIjoiU3VydmV5QmFza2V0QXBwIHVzZXJzIn0.HsrH3xD6HiWgeX3MuiUAguQC5mN3IIrAXYStIp-o_5s\",\r
+
+      \  \"refreshToken\": \"PqoBB2/f6xeXDupI3SJTnl/XXvw/W6NsiPjFTTsTWylTwtblOg/YQBK7j8Yz3pAcde++fL0GBbC7H5Vv5yT3A==\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: OK
+    request:
+      url: "{{host}}/Auth/revoke-refresh-token"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTkxYTRiNi1jNGZjLTc1MmUtOWQ5NS00MGIzMGZhN2E5YjYiLCJlbWFpbCI6InNheWVkNzMyMDA0NDQ0QGdtYWlsLmNvbSIsImdpdmVuX25hbWUiOiJDYXJlZXIgUGF0aCIsImZhbWlseV9uYW1lIjoiQWRtaW4iLCJqdGkiOiIwMTlhZjEyNi1iYzBmLTdjZTgtYWVkOC1jYjVhYmZkZThjNjQiLCJyb2xlcyI6WyJBZG1pbiJdLCJwZXJtaXNzaW9ucyI6W10sImV4cCI6MTc2NDk4NDIzOCwiaXNzIjoiU3VydmV5QmFza2V0QXBwIiwiYXVkIjoiU3VydmV5QmFza2V0QXBwIHVzZXJzIn0.HsrH3xD6HiWgeX3MuiUAguQC5mN3IIrAXYStIp-o_5s\",\r
+
+          \  \"refreshToken\": \"PqoBB2/f6xeXDuxpI3SJTnl/XXvw/W6NsiPjFTTsTWylTwtblOg/YQBK7j8Yz3pAcde++fL0GBbC7H5Vv5yT3A==\"\r
+
+          }"
+    response:
+      statusText: "200"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:55:06 GMT
+      body:
+        type: text
+        data: ""
+  - name: Invalid Jwt token
+    request:
+      url: "{{host}}/Auth/revoke-refresh-token"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTkxYTRiNijNGZjLTc1MmUtOWQ5NS00MGIzMGZhN2E5YjYiLCJlbWFpbCI6InNheWVkNzMyMDA0NDQ0QGdtYWlsLmNvbSIsImdpdmVuX25hbWUiOiJDYXJlZXIgUGF0aCIsImZhbWlseV9uYW1lIjoiQWRtaW4iLCJqdGkiOiIwMTlhZjEyNi1iYzBmLTdjZTgtYWVkOC1jYjVhYmZkZThjNjQiLCJyb2xlcyI6WyJBZG1pbiJdLCJwZXJtaXNzaW9ucyI6W10sImV4cCI6MTc2NDk4NDIzOCwiaXNzIjoiU3VydmV5QmFza2V0QXBwIiwiYXVkIjoiU3VydmV5QmFza2V0QXBwIHVzZXJzIn0.HsrH3xD6HiWgeX3MuiUAguQC5mN3IIrAXYStIp-o_5s\",\r
+
+          \  \"refreshToken\": \"PqoBB2/f6xeXDuxpI3SJTnl/XXvw/W6NsiPjFTTsTWylTwtblOg/YQBK7j8Yz3pAcde++fL0GBbC7H5Vv5yT3A==\"\r
+
+          }"
+    response:
+      statusText: "401"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:55:30 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+              "title": "Unauthorized",
+              "status": 401,
+              "errors": [
+                  "User.InvalidJwtToken",
+                  "Invalid Jwt token"
+              ]
+          }
+  - name: Invalid refresh token
+    request:
+      url: "{{host}}/Auth/revoke-refresh-token"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwMTkxYTRiNi1jNGZjLTc1MmUtOWQ5NS00MGIzMGZhN2E5YjYiLCJlbWFpbCI6InNheWVkNzMyMDA0NDQ0QGdtYWlsLmNvbSIsImdpdmVuX25hbWUiOiJDYXJlZXIgUGF0aCIsImZhbWlseV9uYW1lIjoiQWRtaW4iLCJqdGkiOiIwMTlhZjEyNi1iYzBmLTdjZTgtYWVkOC1jYjVhYmZkZThjNjQiLCJyb2xlcyI6WyJBZG1pbiJdLCJwZXJtaXNzaW9ucyI6W10sImV4cCI6MTc2NDk4NDIzOCwiaXNzIjoiU3VydmV5QmFza2V0QXBwIiwiYXVkIjoiU3VydmV5QmFza2V0QXBwIHVzZXJzIn0.HsrH3xD6HiWgeX3MuiUAguQC5mN3IIrAXYStIp-o_5s\",\r
+
+          \  \"refreshToken\": \"PqoBB2/f6xeXDupI3SJTnl/XXvw/W6NsiPjFTTsTWylTwtblOg/YQBK7j8Yz3pAcde++fL0GBbC7H5Vv5yT3A==\"\r
+
+          }"
+    response:
+      statusText: "401"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:56:10 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+              "title": "Unauthorized",
+              "status": 401,
+              "errors": [
+                  "User.InvalidRefreshToken",
+                  "Invalid refresh token"
+              ]
+          }
+
+docs: |-
+  ## Revoke Refresh Token
+
+  ### Overview
+
+  This endpoint revokes an existing refresh token, permanently invalidating it so it can no longer be used to obtain new access tokens. Once revoked, the user must authenticate again to receive a new token pair.
+
+  ---
+
+  ### Endpoint
+
+  **Method:** `POST`  
+  **URL:** `{{local}}/Auth/revoke-token`  
+  **Content-Type:** `application/json`
+
+  ---
+
+  ### Request Body Parameters
+
+  | Field | Type | Required | Description |
+  | --- | --- | --- | --- |
+  | `token` | string | Yes | The current JWT access token issued to the user. |
+  | `refreshToken` | string | Yes | The refresh token to be revoked. |
+
+  #### Example Request Body
+
+  ```
+  {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "refreshToken": "PqoBB2/f6xeXDupI3SJTnl/XXvw/W6NsiPjFTTsT..."
+  }
+
+   ```
+
+  ---
+
+  ### Success Response (200 OK)
+
+  The refresh token was successfully revoked. The client should discard both the access token and refresh token.
+
+  ```
+  {
+    "message": "Refresh token successfully revoked."
+  }
+
+   ```
+
+  ---
+
+  ### Error Responses
+
+  **400 Bad Request – Invalid Refresh Token**
+
+  ```
+  {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Bad Request",
+    "status": 400,
+    "errors": [
+      "User.InvalidRefreshToken",
+      "The provided refresh token is invalid, expired, or does not exist."
+    ]
+  }
+
+   ```
+
+  ---
+
+  ### Security Considerations
+
+  - Only the owner of the refresh token or an authorized server process should be able to revoke tokens.
+      
+  - Ensure tokens are securely deleted to prevent misuse.
+      
+  - Always use HTTPS when sending access and refresh tokens.
+      
+
+  ---
+
+  ### Notes
+
+  - Revoking a refresh token forces the user to log in again to obtain a new token pair.
+      
+  - Clients should immediately discard the revoked tokens to prevent accidental reuse.

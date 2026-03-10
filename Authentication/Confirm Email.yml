@@ -1,0 +1,226 @@
+info:
+  name: Confirm Email
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{host}}/Auth/confirm-email"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"userId\": \"019beefa-5c8e-7532-8a81-03b433145bc5\",\r
+
+      \  \"code\": \"Q2ZESjhJT2M3b1kwT3R4SmlzaitJa0hyeVpPNVJEQ04rUGRCMHVQNldvK0FqTHRtaEVtckFGQ014a1Y1MkwwRVZldEoyQ3VGbEwvU0x4ZUdpZDVFSXJ2ZEpQd1dEdTNuWXJlaTh6SmFsUHlwQTc3ZFV0WjJZVnlkUVV6SEFjS3kydU0vNjU1eGUvNk9ldGs4NjUrSVV3N3VZemcrWGNFV09GQ1VYR3ZEQlREUFBGRmdXRkpHNGdqdmNwbUIrb1BCRUE0dHJFR3hTSTNVZGZwYkY2YUw1dlI0akJnNER5dGZEM2ovNlBpaUFoMVY0dk1tcnZTdlJmL3hydTVFRVc2dkNoRmxYZz09\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: OK
+    request:
+      url: "{{host}}/Auth/confirm-email"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"userId\": \"019af12f-0823-7cc9-aa81-fbd11447e35b\",\r
+
+          \  \"code\": \"Q2ZESjhBLzRnNUhPVGwxRXJCMVh2Q1FJZDMxVW02N3Y3aWkzbkJFTUpaTWhMeS84Umg4LzVjb3hOREhPN0lrdVUyV0lRdDE1bVBzTlVrMGlOdmcvZFZnUHh2RzhSN3pSZW5EYWFHcW1pTlJxQ2dOaUJWZndnYVZGTEM3U3Y2bmwxMEczejArVjA1Z3JINVNKQlo4cGtZdDNLcXJnbk9GejZGUGw0eDIzOHdxL2JjYndNNkdpSDdObzVpcUZ3UXVWV2luK043T2xja2xHdDQ0dkpENlE0VXlFa2VrOWxBbVVmUVFMQnVCTVBtMGVOSXdaRk1oSExWZTM4M3ZWN0FyeVdQRGRuZz09\"\r
+
+          }"
+    response:
+      statusText: "200"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 01:07:41 GMT
+      body:
+        type: text
+        data: ""
+  - name: duplicated confirmation
+    request:
+      url: "{{host}}/Auth/confirm-email"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"userId\": \"019af12f-0823-7cc9-aa81-fbd11447e35b\",\r
+
+          \  \"code\": \"Q2ZESjhBLzRnNUhPVGwxRXJCMVh2Q1FJZDMxVW02N3Y3aWkzbkJFTUpaTWhMeS84Umg4LzVjb3hOREhPN0lrdVUyV0lRdDE1bVBzTlVrMGlOdmcvZFZnUHh2RzhSN3pSZW5EYWFHcW1pTlJxQ2dOaUJWZndnYVZGTEM3U3Y2bmwxMEczejArVjA1Z3JINVNKQlo4cGtZdDNLcXJnbk9GejZGUGw0eDIzOHdxL2JjYndNNkdpSDdObzVpcUZ3UXVWV2luK043T2xja2xHdDQ0dkpENlE0VXlFa2VrOWxBbVVmUVFMQnVCTVBtMGVOSXdaRk1oSExWZTM4M3ZWN0FyeVdQRGRuZz09\"\r
+
+          }"
+    response:
+      statusText: "400"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 01:08:37 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+              "title": "Bad Request",
+              "status": 400,
+              "errors": [
+                  "User.DuplicatedConfirmation",
+                  "Email already confirmed"
+              ]
+          }
+  - name: Invalid Code
+    request:
+      url: "{{host}}/Auth/confirm-email"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"userId\": \"019af12f-0823-7c9-aa81-fbd11447e35b\",\r
+
+          \  \"code\": \"Q2ZESjhBLzRnNUhPVGwxRXJCMVh2Q1FJZDMxVW02N3Y3aWkzbkJFTUpaTWhMeS84Umg4LzVjb3hOREhPN0lrdVUyV0lRdDE1bVBzTlVrMGlOdmcvZFZnUHh2RzhSN3pSZW5EYWFHcW1pTlJxQ2dOaUJWZndnYVZGTEM3U3Y2bmwxMEczejArVjA1Z3JINVNKQlo4cGtZdDNLcXJnbk9GejZGUGw0eDIzOHdxL2JjYndNNkdpSDdObzVpcUZ3UXVWV2luK043T2xja2xHdDQ0dkpENlE0VXlFa2VrOWxBbVVmUVFMQnVCTVBtMGVOSXdaRk1oSExWZTM4M3ZWN0FyeVdQRGRuZz09\"\r
+
+          }"
+    response:
+      statusText: "401"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 01:09:30 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+              "title": "Unauthorized",
+              "status": 401,
+              "errors": [
+                  "User.InvalidCode",
+                  "Invalid code"
+              ]
+          }
+
+docs: |-
+  ## Confirm Email
+
+  ### Overview
+
+  This endpoint confirms a newly registered user's email address using a one-time confirmation code sent via email. This step is required to activate the user's account after registration.
+
+  ---
+
+  ### Endpoint
+
+  **Method:** `POST`  
+  **URL:** `{{host}}/Auth/confirm-email`  
+  **Content-Type:** `application/json`
+
+  ---
+
+  ### Request Body Parameters
+
+  | Field | Type | Required | Description |
+  | --- | --- | --- | --- |
+  | `userId` | string (UUID) | Yes | The unique identifier of the user whose email is being confirmed. |
+  | `code` | string | Yes | The email confirmation code sent to the user's email address. Must be **Base64Url encoded**. |
+
+  #### Example Request Body
+
+  ```
+  {
+    "userId": "019beefa-5c8e-7532-8a81-03b433145bc5",
+    "code": "Q2ZESjhJT2M3b1kwT3R4SmlzaitJa0hyeVpPNVJE..."
+  }
+
+   ```
+
+  ---
+
+  ### Success Response (200 OK)
+
+  The email was confirmed successfully and the user's account is now active.
+
+  **Response Body:** _(empty)_
+
+  ---
+
+  ### Error Responses
+
+  **401 Unauthorized – Invalid or Expired Code**
+
+  ```
+  {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+    "title": "Unauthorized",
+    "status": 401,
+    "errors": [
+      "User.InvalidCode",
+      "Invalid code"
+    ]
+  }
+
+   ```
+
+  **400 Bad Request – Email Already Confirmed**
+
+  ```
+  {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Bad Request",
+    "status": 400,
+    "errors": [
+      "User.DuplicatedConfirmation",
+      "Email already confirmed"
+    ]
+  }
+
+   ```
+
+  ---
+
+  ### Security Considerations
+
+  - The confirmation code is single-use; reusing it will fail.
+      
+  - Always send codes over secure channels (HTTPS).
+      
+  - Do not expose confirmation codes in logs or client-side code.
+      
+
+  ---
+
+  ### Notes
+
+  - The `code` must be **Base64Url encoded** exactly as received. Decoding or altering it will result in `401 Unauthorized`.
+      
+  - `userId` must correspond to an existing, unconfirmed user.
+      
+  - Once confirmed, the same code cannot be reused (`400 Bad Request`).

@@ -1,0 +1,320 @@
+info:
+  name: Register
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{host}}/Auth/register"
+  body:
+    type: json
+    data: "{\r
+
+      \  \"email\": \"ahmedsayed732004@gmail.com\",\r
+
+      \  \"password\": \"P@ssword123\",\r
+
+      \  \"firstName\": \"Ahmed\",\r
+
+      \  \"lastName\": \"Sayed\"\r
+
+      }"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: OK
+    request:
+      url: "{{host}}/Auth/register"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"ahmedsayed732004@gmail.com\",\r
+
+          \  \"password\": \"P@ssword123\",\r
+
+          \  \"firstName\": \"ahmed\",\r
+
+          \  \"lastName\": \"sayed\"\r
+
+          }"
+    response:
+      statusText: "200"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:24:54 GMT
+      body:
+        type: text
+        data: ""
+  - name: invalid email
+    request:
+      url: "{{host}}/Auth/register"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"ahmedsayed732004gmail.com\",\r
+
+          \  \"password\": \"P@ssword123\",\r
+
+          \  \"firstName\": \"ahmed\",\r
+
+          \  \"lastName\": \"sayed\"\r
+
+          }"
+    response:
+      statusText: "400"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:25:31 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+              "title": "One or more validation errors occurred.",
+              "status": 400,
+              "errors": {
+                  "Email": [
+                      "'Email' is not a valid email address."
+                  ]
+              },
+              "traceId": "00-c392adb932b51138003c534223d7342b-f519a37b0422761e-00"
+          }
+  - name: invalid password
+    request:
+      url: "{{host}}/Auth/register"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"ahmedsayed732004@gmail.com\",\r
+
+          \  \"password\": \"i@r123\",\r
+
+          \  \"firstName\": \"ahmed\",\r
+
+          \  \"lastName\": \"sayed\"\r
+
+          }"
+    response:
+      statusText: "400"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:26:40 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+              "title": "One or more validation errors occurred.",
+              "status": 400,
+              "errors": {
+                  "Password": [
+                      "Password should be at least 8 digits and should contains Lowercase, NonAlphanumeric and Uppercase"
+                  ]
+              },
+              "traceId": "00-f4003b58232d8ac35808fca69da92754-67a51289ff8edb7d-00"
+          }
+  - name: invalid name
+    request:
+      url: "{{host}}/Auth/register"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"ahmedsayed732004@gmail.com\",\r
+
+          \  \"password\": \"P@ssword123\",\r
+
+          \  \"firstName\": \"a\",\r
+
+          \  \"lastName\": \"s\"\r
+
+          }"
+    response:
+      statusText: "400"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:28:29 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+              "title": "One or more validation errors occurred.",
+              "status": 400,
+              "errors": {
+                  "LastName": [
+                      "'Last Name' must be between 3 and 100 characters. You entered 1 characters."
+                  ],
+                  "FirstName": [
+                      "'First Name' must be between 3 and 100 characters. You entered 1 characters."
+                  ]
+              },
+              "traceId": "00-bc3a680b5d027d47a8e7d0302cd1f690-50502d833272e32e-00"
+          }
+  - name: duplicated email
+    request:
+      url: "{{host}}/Auth/register"
+      method: POST
+      body:
+        type: json
+        data: "{\r
+
+          \  \"email\": \"ahmedsayed732004@gmail.com\",\r
+
+          \  \"password\": \"P@ssword123\",\r
+
+          \  \"firstName\": \"anjfdvn\",\r
+
+          \  \"lastName\": \"sjnvdjbvj\"\r
+
+          }"
+    response:
+      statusText: "409"
+      headers:
+        - name: Transfer-Encoding
+          value: chunked
+        - name: Content-Type
+          value: application/json; charset=utf-8
+        - name: Server
+          value: Microsoft-IIS/10.0
+        - name: X-Powered-By
+          value: ASP.NET
+        - name: Date
+          value: Sat, 06 Dec 2025 00:29:33 GMT
+      body:
+        type: json
+        data: |-
+          {
+              "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+              "title": "Conflict",
+              "status": 409,
+              "errors": [
+                  "User.DuplicatedEmail",
+                  "Another user with the same email is already exists"
+              ]
+          }
+
+docs: |-
+  # Register New User
+
+  ## Overview
+
+  This endpoint allows registration of a new user account. After registration, a confirmation email is sent to verify the email address.
+
+  The workflow ensures that users provide valid information and that the email is unique before account creation.
+
+  ---
+
+  ## Endpoint
+
+  ```
+  POST {{host}}/Auth/register
+
+   ```
+
+  **Content-Type:** `application/json`
+
+  ---
+
+  ## Request Body Parameters
+
+  | Field | Type | Required | Validation Rules | Description |
+  | --- | --- | --- | --- | --- |
+  | `firstName` | string | Yes | 3–100 characters | User's first name |
+  | `lastName` | string | Yes | 3–100 characters | User's last name |
+  | `email` | string | Yes | Valid email format | User's email (used for login and confirmation) |
+  | `password` | string | Yes | Minimum 8 characters; must include lowercase, uppercase, and non-alphanumeric characters | User's password |
+
+  ### Example Request Body
+
+  ```
+  {
+    "email": "ahmedsayed732004@gmail.com",
+    "password": "P@ssword123",
+    "firstName": "Ahmed",
+    "lastName": "Sayed"
+  }
+
+   ```
+
+  ---
+
+  ## Response Codes
+
+  | Status Code | Description | Example Response |
+  | --- | --- | --- |
+  | **200 OK** | Registration successful. Confirmation email sent. | _Empty body_ |
+  | **400 Bad Request** | Invalid email format | `json { "type": "...", "title": "One or more validation errors occurred.", "status": 400, "errors": { "Email": ["'Email' is not a valid email address."] }, "traceId": "..." }` |
+  | **400 Bad Request** | Invalid password format | `json { "type": "...", "title": "One or more validation errors occurred.", "status": 400, "errors": { "Password": ["Password should be at least 8 digits and should contain Lowercase, NonAlphanumeric and Uppercase"] }, "traceId": "..." }` |
+  | **400 Bad Request** | Invalid firstName or lastName length | `json { "type": "...", "title": "One or more validation errors occurred.", "status": 400, "errors": { "LastName": ["'Last Name' must be between 3 and 100 characters."], "FirstName": ["'First Name' must be between 3 and 100 characters."] }, "traceId": "..." }` |
+  | **409 Conflict** | Email already registered | `json { "type": "...", "title": "Conflict", "status": 409, "detail": "Email already exists" }` |
+
+  ---
+
+  ## Important Notes
+
+  - **Email Confirmation Required:** Users must verify their email to fully activate their account.
+      
+  - **Password Security:** Password must meet all security requirements.
+      
+  - **Unique Email:** Each email can only be registered once.
+      
+  - **Validation:** All fields are validated server-side; handle errors in the client appropriately.
+      
+
+  ---
+
+  ## Workflow
+
+  1. User submits registration form with required details
+      
+  2. Server validates input fields
+      
+  3. If validation passes, the user account is created
+      
+  4. Confirmation email is sent to the provided email
+      
+  5. User verifies email to complete registration
